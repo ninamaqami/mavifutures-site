@@ -1,0 +1,16 @@
+---
+import Field from './Field.astro';
+
+const { eyebrow, title, lead, field, home = false } = Astro.props;
+---
+<section class:list={['hero', { 'hero--home': home }]}>
+  <div class="hero__art" aria-hidden="true">
+    <Field {...field} />
+    {!home && <span class="hero__fade hero__fade--top" />}
+    {!home && <span class="hero__fade hero__fade--bottom" />}
+  </div>
+  <p class="eyebrow">{eyebrow}</p>
+  <h1 class="display-xl">{title}</h1>
+  <p class="lead">{lead}</p>
+  <slot />
+</section>

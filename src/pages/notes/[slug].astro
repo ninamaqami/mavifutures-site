@@ -1,0 +1,45 @@
+---
+// One field note, built from its Markdown file in src/notes/.
+import Base from '../../layouts/Base.astro';
+import Strand from '../../components/Strand.astro';
+import Closing from '../../components/Closing.astro';
+import { getNotes, formatMonth } from '../../lib/notes.mjs';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+
+export function getStaticPaths() {
+  return getNotes().map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+---
+{note ? (
+  <Base title={note.title} description={note.summary || undefined}>
+    <section class="hero hero--plain">
+      <a class="eyebrow" href="/notes">Field notes · {formatMonth(note.date)}</a>
+      <h1 class="display-l" style="max-width: 1000px; margin-top: 12px">{note.title}</h1>
+    </section>
+
+    <div class="wrap section--close"><Strand /></div>
+
+    <article class="wrap section--close">
+      <div class="prose" set:html={renderMarkdown(note.content)} />
+    </article>
+
+    <Closing
+      title="Working on something like this?"
+      lead="If this brief is close to your programme or supply chain, start with a 30-minute call."
+      link={{ href: '/notes', label: 'All field notes' }}
+    />
+  </Base>
+) : (
+  <Base title="Note not found">
+    <section class="hero hero--plain" style="min-height: 60vh; justify-content: center">
+      <p class="eyebrow">404</p>
+      <h1 class="display-xl">Note not found.</h1>
+      <p class="lead">This field note is not here. It may have been renamed or taken down.</p>
+      <div class="actions">
+        <a class="mf-button" href="/notes">All field notes</a>
+      </div>
+    </section>
+  </Base>
+)}

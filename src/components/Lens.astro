@@ -1,0 +1,7 @@
+---
+const { n, size = 'l' } = Astro.props;
+const file = `pearl-${String(n).padStart(2, '0')}${size === 'm' || size === 's' ? '-small' : ''}.jpg`;
+---
+<span class={`mf-lens mf-lens--${size}`} aria-hidden="true">
+  <img src={`/lens/${file}`} alt="" loading="lazy" />
+</span>

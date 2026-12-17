@@ -1,0 +1,98 @@
+/* The Pearl theme of the Mavi Futures design system. Names and values match its tokens.json. */
+
+/* Stand-in fonts sized to match Inter Tight at each weight, so text keeps its width and line breaks until the web font arrives. */
+@font-face {
+  font-family: 'Inter Tight Fallback Helvetica';
+  font-weight: 100 450;
+  src: local('Helvetica Neue');
+  size-adjust: 95.11%;
+  ascent-override: 101.9%;
+  descent-override: 25.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback Helvetica';
+  font-weight: 451 550;
+  src: local('Helvetica Neue Medium'), local('HelveticaNeue-Medium');
+  size-adjust: 94.29%;
+  ascent-override: 102.8%;
+  descent-override: 25.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback Helvetica';
+  font-weight: 551 900;
+  src: local('Helvetica Neue Bold'), local('HelveticaNeue-Bold');
+  size-adjust: 93.52%;
+  ascent-override: 103.6%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback Arial';
+  font-weight: 100 450;
+  src: local('Arial');
+  size-adjust: 96.03%;
+  ascent-override: 100.9%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback Arial';
+  font-weight: 451 550;
+  src: local('Arial');
+  size-adjust: 98.37%;
+  ascent-override: 98.5%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Tight Fallback Arial';
+  font-weight: 551 900;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 93.34%;
+  ascent-override: 103.8%;
+  descent-override: 25.8%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --ground: #fbfbfd;
+  --ground-raised: #ffffff;
+  --ink: #1d1d1f;
+  --ink-soft: #424245;
+  --muted: #6e6e73;
+  --quiet: #86868b;
+  --hairline: #d2d2d7;
+  --delta: #1a57d1;
+  --on-delta: #ffffff;
+  --delta-point: #7ea6f0;
+  --delta-pulse: #0a3bc2;
+  --delta-wash: #eef3fd;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(0, 0, 0, 0.06);
+  --focus: #1a57d1;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 72px;
+  --space-7: 120px;
+  --space-8: 200px;
+
+  --radius-pill: 999px;
+  --radius-lens: 50%;
+  --radius-soft: 28px;
+
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.07);
+  --glass-blur: 20px;
+
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', 'Inter Tight Fallback Helvetica', 'Inter Tight Fallback Arial', 'Helvetica Neue', Arial, sans-serif;
+}

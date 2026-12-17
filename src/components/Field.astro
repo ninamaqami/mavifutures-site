@@ -1,0 +1,11 @@
+---
+const { still, zoom, offset } = Astro.props;
+---
+<div class="mf-field">
+  <img class="mf-field__still" src={still} alt="" />
+  <canvas data-delta={JSON.stringify({ zoom, offset })}></canvas>
+</div>
+
+<script>
+  import '../scripts/boot.js';
+</script>

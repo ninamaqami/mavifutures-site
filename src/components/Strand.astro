@@ -1,0 +1,8 @@
+---
+import { STRAND } from '../data/strand.mjs';
+---
+<svg class="mf-strand" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  {STRAND.sides.map((d) => <path class="mf-strand__side" d={d} />)}
+  <path class="mf-strand__rest" d={STRAND.main} />
+  <path class="mf-strand__pulse" pathLength="1000" d={STRAND.main} />
+</svg>

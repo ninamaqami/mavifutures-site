@@ -1,0 +1,14 @@
+---
+import { SITE } from '../site.config.mjs';
+
+const path = Astro.url.pathname;
+---
+<header class="nav-float">
+  <nav class="mf-nav" aria-label="Main">
+    <a class="mf-nav__brand" href="/">{SITE.name}</a>
+    {SITE.navLinks.map((link) => (
+      <a class="mf-nav__link" href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>{link.label}</a>
+    ))}
+    <a class="mf-button mf-button--small" href={SITE.booking.href}>Book a call</a>
+  </nav>
+</header>

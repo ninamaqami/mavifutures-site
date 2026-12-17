@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Lens from '../components/Lens.astro';
+import Strand from '../components/Strand.astro';
+import Row from '../components/Row.astro';
+import Status from '../components/Status.astro';
+import Closing from '../components/Closing.astro';
+import { SITE } from '../site.config.mjs';
+import { SERVICES } from '../data/services.mjs';
+import { FEATURED } from '../data/work.mjs';
+import { LIVE_TOOLS } from '../data/tools.mjs';
+
+const services = SERVICES;
+---
+<Base>
+  <Hero
+    home
+    eyebrow="Climate adaptation and water risk advisory"
+    title="The social side of climate adaptation and water risk."
+    lead="Nina Qaiem Maqami advises programmes and bids on stakeholder consultation, social risk and livelihoods."
+    field={{ still: '/delta/still-home.jpg' }}
+  >
+    <div class="actions">
+      <a class="mf-button" href={SITE.booking.href}>{SITE.booking.label}</a>
+      <a class="mf-link" href="/work">See the work</a>
+    </div>
+  </Hero>
+
+  <p class="mf-statement after-hero--home">
+    My focus is the <b>social and governance side</b> of climate adaptation and disaster risk:
+    <b>community risk assessment, stakeholder consultation and livelihoods programmes.</b>
+  </p>
+
+  <section class="wrap section stack stack--centre">
+    <div class="head head--centre">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="display-l">Where the work has run.</h2>
+    </div>
+    <div class="lens-row">
+      {FEATURED.map((item) => (
+        <a class="lens-card" href="/work">
+          <Lens n={item.lens[0]} />
+          <span class="lens-card__place">{item.place}</span>
+          <span class="lens-card__note">{item.title}</span>
+        </a>
+      ))}
+    </div>
+    <a class="mf-link" href="/work">See all work</a>
+  </section>
+
+  <div class="wrap section"><Strand /></div>
+
+  <section class="wrap wrap--narrow section--close stack">
+    <div class="head">
+      <p class="eyebrow">Advisory</p>
+      <h2 class="display-l">What I am brought in for.</h2>
+    </div>
+    <div>
+      {services.map((service) => <Row small plain title={service.name} note={service.detail} />)}
+    </div>
+  </section>
+
+  <section class="wrap wrap--narrow section stack">
+    <div class="head">
+      <p class="eyebrow">Tools</p>
+      <h2 class="display-l">Small tools for hard questions.</h2>
+    </div>
+    <div>
+      {LIVE_TOOLS.map((tool) => (
+        <Row href="/tools" title={tool.name} note={tool.place}>
+          <Lens slot="lead" n={tool.lens} size="m" />
+          <Status slot="tail" live />
+        </Row>
+      ))}
+    </div>
+  </section>
+
+
+  <Closing
+    title="Bring me in early."
+    lead="Putting a programme or a bid together? Start with a 30-minute call."
+    link={{ href: '/work', label: 'See the work' }}
+  />
+</Base>

@@ -1,0 +1,13 @@
+---
+import { SITE } from '../site.config.mjs';
+
+const { title, lead, link } = Astro.props;
+---
+<section class="wrap closing">
+  <h2 class="closing__title">{title}</h2>
+  <p class="lead">{lead}</p>
+  <div class="actions">
+    <a class="mf-button" href={SITE.booking.href}>{SITE.booking.label}</a>
+    <a class="mf-link" href={link.href}>{link.label}</a>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import { SITE } from '../site.config.mjs';
+---
+<footer class="footer">
+  <nav class="footer__links" aria-label="Footer">
+    {SITE.navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    {SITE.social.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+  </nav>
+  <p class="footer__legal">{SITE.name} · {SITE.person} · {SITE.location}</p>
+  <p class="footer__legal">
+    Each lens is drawn from real rivers in the country it stands for. Map data ©
+    <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+  </p>
+</footer>

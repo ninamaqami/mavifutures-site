@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Lens from '../components/Lens.astro';
+import Row from '../components/Row.astro';
+import Closing from '../components/Closing.astro';
+import { WORK } from '../data/work.mjs';
+---
+<Base title="Work" description="Climate adaptation, disaster risk and livelihoods work in the Philippines, Türkiye, Somalia, Colombia and Kenya.">
+  <Hero
+    eyebrow="Selected work"
+    title="Where the work has run."
+    lead="Seven pieces of work across six places."
+    field={{ still: '/delta/still-work.jpg', zoom: 1.7, offset: [-0.08, 0.06] }}
+  />
+
+  <section class="wrap after-hero">
+    {WORK.map((item) => (
+      <Row title={item.place} note={item.note}>
+        <span slot="lead" class="lens-pair">{item.lens.map((n) => <Lens n={n} size="m" />)}</span>
+      </Row>
+    ))}
+  </section>
+
+  <Closing
+    title="Bring me in early."
+    lead="Putting a programme or a bid together? Start with a 30-minute call."
+    link={{ href: '/about', label: 'About Nina' }}
+  />
+</Base>

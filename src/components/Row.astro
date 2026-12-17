@@ -1,0 +1,11 @@
+---
+const { title, note, href, small = false, plain = false } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['mf-row', { 'mf-row--small': small, 'mf-row--plain': plain }]} href={href}>
+  <slot name="lead" />
+  <span class="mf-row__title">{title}</span>
+  <span class="mf-row__note">{note}</span>
+  <slot name="tail" />
+  {href && !Astro.slots.has('tail') && <span class="mf-row__go" aria-hidden="true">›</span>}
+</Tag>

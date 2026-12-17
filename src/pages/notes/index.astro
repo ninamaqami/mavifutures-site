@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Row from '../../components/Row.astro';
+import Closing from '../../components/Closing.astro';
+import { getNotes, formatMonth } from '../../lib/notes.mjs';
+
+const notes = getNotes();
+---
+<Base title="Field notes" description="Short briefs on regulation, risk and what they mean on the ground.">
+  <Hero
+    eyebrow="Field notes"
+    title="Short briefs from the landscape."
+    lead="Regulation, risk and what they mean on the ground."
+    field={{ still: '/delta/still-notes.jpg', zoom: 1.7, offset: [0, 0.16] }}
+  />
+
+  <section class="wrap after-hero" style="max-width: 1180px">
+    {notes.map((note) => (
+      <Row small href={`/notes/${note.slug}`} title={note.title} note={note.summary}>
+        <span slot="lead" class="mf-row__date">{formatMonth(note.date)}</span>
+      </Row>
+    ))}
+    {notes.length === 0 && <p class="lead" style="margin: 0 auto; text-align: center">The first notes are being written.</p>}
+  </section>
+
+  <Closing
+    title={notes.length ? 'Working on one of these?' : 'Bring me in early.'}
+    lead={notes.length
+      ? 'If a brief is close to your programme or supply chain, start with a 30-minute call.'
+      : 'Putting a programme or a bid together? Start with a 30-minute call.'}
+    link={{ href: '/tools', label: 'See the tools' }}
+  />
+</Base>

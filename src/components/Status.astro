@@ -1,0 +1,7 @@
+---
+const { live = false } = Astro.props;
+---
+<span class="mf-status">
+  <span class:list={['mf-node', { 'mf-node--open': !live }]}></span>
+  {live ? 'Live demonstration' : 'In progress'}
+</span>

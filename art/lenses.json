@@ -1,0 +1,10 @@
+[
+  {"n": 1, "place": "Türkiye and Ankara", "water": "Ankara and Sakarya rivers, central Anatolia", "centre": [39.87, 32.15], "half_km": 60, "kinds": "river|stream|canal", "arriving": {"sakarya": 300, "porsuk": 350, "kirmir": 100}},
+  {"n": 2, "place": "Philippines", "water": "Pampanga River and its delta on Manila Bay", "centre": [14.95, 120.82], "half_km": 48, "kinds": "river|canal", "arriving": {"pampanga": 150, "angat": 100, "chico": 60}},
+  {"n": 3, "place": "Somalia", "water": "Lower Jubba River", "centre": [0.2, 42.7], "half_km": 70, "kinds": "river|stream|canal", "arriving": {"jubba": 1300}},
+  {"n": 4, "place": "Colombia", "water": "Magdalena, Cauca and San Jorge rivers at the Mompós depression", "centre": [9.05, -74.45], "half_km": 65, "kinds": "river|stream|canal", "arriving": {"magdalena": 1100, "cauca": 1300, "san jorge": 330}},
+  {"n": 5, "place": "Kenya", "water": "Tana River delta", "centre": [-2.38, 40.32], "half_km": 38, "kinds": "river|stream|canal", "arriving": {"tana": 900}},
+  {"n": 6, "place": "London", "water": "River Thames and its tributaries through London", "centre": [51.49, -0.15], "half_km": 26, "kinds": "river|canal", "arriving": {"thames": 300, "colne": 40, "mole": 60, "lee": 60, "lea": 60, "wey": 100, "roding": 30, "darent": 20}},
+  {"n": 7, "place": "Mekong Delta, Vietnam", "water": "Mekong delta", "centre": [9.95, 106.3], "half_km": 85, "kinds": "river", "arriving": {"mekong": 4300, "bassac": 4300, "sông tiền": 4300, "sông hậu": 4300, "cổ chiên": 4350, "hàm luông": 4350, "cửa đại": 4350, "ba lai": 4350, "vàm cỏ": 200}},
+  {"n": 8, "place": "Ghana", "water": "Pra, Ankobra and Tano rivers", "centre": [5.75, -2.05], "half_km": 75, "kinds": "river|stream|canal", "arriving": {"tano": 250, "pra": 150, "ofin": 150, "ankobra": 80}}
+]
